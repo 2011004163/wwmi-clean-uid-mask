@@ -1,0 +1,173 @@
+// ---- Created with 3Dmigoto v1.4.6.0 on Sat Dec 26 13:10:21 2026
+Texture2D<float4> t1 : register(t1);
+
+Texture2D<float4> t0 : register(t0);
+
+SamplerState s1_s : register(s1);
+
+SamplerState s0_s : register(s0);
+
+cbuffer cb3 : register(b3)
+{
+  float4 cb3[3];
+}
+
+cbuffer cb2 : register(b2)
+{
+  float4 cb2[44];
+}
+
+cbuffer cb1 : register(b1)
+{
+  float4 cb1[369];
+}
+
+cbuffer cb0 : register(b0)
+{
+  float4 cb0[150];
+}
+
+
+
+
+// 3Dmigoto declarations
+#define cmp -
+Texture1D<float4> IniParams : register(t120);
+#define resolution IniParams[0].xy
+
+
+void main(
+  float4 v0 : TEXCOORD10,
+  float4 v1 : TEXCOORD11,
+  float4 v2 : COLOR0,
+  float4 v3 : TEXCOORD0,
+  float4 v4 : SV_Position0,
+  uint v5 : SV_IsFrontFace0,
+  out float4 o0 : SV_Target0)
+{
+  float4 r0,r1,r2,r3;
+  uint4 bitmask, uiDest;
+  float4 fDest;
+
+  r0.x = cmp(cb3[2].x < 0.5);
+  r0.yzw = v2.xyz * v2.xyz;
+  r0.xyz = r0.xxx ? r0.yzw : v2.xyz;
+  r1.xy = t0.SampleBias(s0_s, v3.xy, cb0[149].y).xy;
+  r0.w = max(r1.x, r1.y);
+  r1.x = ceil(r0.w);
+  r1.y = ceil(v3.z);
+  r1.zw = float2(-1,-1) + v3.zw;
+  r2.xyzw = t1.SampleBias(s1_s, r1.zw, cb0[149].y).xyzw;
+  r2.xyz = r2.xyz * r1.yyy;
+  r1.z = cmp(0.5 < cb3[2].x);
+  r3.xyz = max(float3(0,0,0), r2.xyz);
+  r3.xyz = log2(r3.xyz);
+  r3.xyz = float3(0.416666657,0.416666657,0.416666657) * r3.xyz;
+  r3.xyz = exp2(r3.xyz);
+  r3.xyz = r3.xyz * float3(1.05499995,1.05499995,1.05499995) + float3(-0.0549999997,-0.0549999997,-0.0549999997);
+  r3.xyz = max(float3(0,0,0), r3.xyz);
+  r2.xyz = r1.zzz ? r3.xyz : r2.xyz;
+  r0.xyz = r0.xyz * r1.xxx + r2.xyz;
+  r1.xzw = cb3[1].xyz + -r0.xyz;
+  r0.xyz = cb3[2].yyy * r1.xzw + r0.xyz;
+  r0.w = r1.y * r2.w + r0.w;
+  r0.w = saturate(v2.w * r0.w);
+  r1.x = cmp(0 < cb2[43].x);
+  r1.y = saturate(cb2[43].y);
+  r1.x = r1.x ? r1.y : 1;
+  r1.w = r1.x * r0.w;
+  r1.xyz = max(float3(0,0,0), r0.xyz);
+  r0.x = cmp(0 < cb0[146].x);
+  if (r0.x != 0) {
+    r0.xyzw = cb0[45].xyzw * v4.yyyy;
+    r0.xyzw = v4.xxxx * cb0[44].xyzw + r0.xyzw;
+    r0.xyzw = v4.zzzz * cb0[46].xyzw + r0.xyzw;
+    r0.xyzw = cb0[47].xyzw + r0.xyzw;
+    r0.xyz = r0.xyz / r0.www;
+    r0.xyz = -cb0[70].xyz + r0.xyz;
+    r2.xyz = -cb2[5].xyz + r0.xyz;
+    r3.xyz = float3(1,1,1) + cb2[19].xyz;
+    r2.xyz = cmp(r3.xyz < abs(r2.xyz));
+    r0.w = (int)r2.y | (int)r2.x;
+    r0.w = (int)r2.z | (int)r0.w;
+    r0.x = dot(r0.xyz, float3(0.577000022,0.577000022,0.577000022));
+    r0.x = 0.00200000009 * r0.x;
+    r0.x = frac(r0.x);
+    r0.x = cmp(0.5 < r0.x);
+    r2.yzw = r0.xxx ? float3(0,1,1) : float3(1,1,0);
+    r2.x = 1;
+    r1.xyzw = r0.wwww ? r2.yzwx : r1.xyzw;
+    o0.w = r1.w;
+  } else {
+    o0.w = r1.w;
+  }
+  if (cb1[364].x != 0) {
+    r0.xy = cmp(cb1[365].xx == float2(0,1));
+    if (r0.x != 0) {
+      r0.x = 1 + cb1[364].y;
+      r0.x = 0.00990098994 * r0.x;
+      r0.z = cb1[364].z + -cb1[364].w;
+      r0.x = r0.x * r0.z + cb1[364].w;
+      r0.xzw = r1.xyz * r0.xxx;
+      r1.w = 1 + cb1[368].z;
+      r1.w = 0.00990098994 * r1.w;
+      r2.x = cb1[368].x + -cb1[368].y;
+      r1.w = r1.w * r2.x + cb1[368].y;
+      r2.xyz = r0.xzw * r1.www + -cb1[367].www;
+      r2.xyz = max(float3(0,0,0), r2.xyz);
+      r0.xzw = r0.xzw * r1.www + -r2.xyz;
+      r3.xyz = float3(1,1,1) + r2.xyz;
+      r2.xyz = r2.xyz / r3.xyz;
+      r0.xzw = r2.xyz + r0.xzw;
+      r0.xzw = cb1[366].www * -r0.xzw;
+      r0.xzw = float3(1.44269502,1.44269502,1.44269502) * r0.xzw;
+      r0.xzw = exp2(r0.xzw);
+      r0.xzw = float3(1,1,1) + -r0.xzw;
+      r2.xyz = cb1[365].yyy * r0.xzw;
+      r2.xyz = cb1[365].www * cb1[365].zzz + r2.xyz;
+      r3.xy = cb1[366].xx * cb1[366].yz;
+      r2.xyz = r0.xzw * r2.xyz + r3.xxx;
+      r3.xzw = r0.xzw * cb1[365].yyy + cb1[365].zzz;
+      r0.xzw = r0.xzw * r3.xzw + r3.yyy;
+      r0.xzw = r2.xyz / r0.xzw;
+      r1.w = cb1[366].y / cb1[366].z;
+      r0.xzw = saturate(-r1.www + r0.xzw);
+      r0.xzw = float3(-0.5,-0.5,-0.5) + r0.xzw;
+      r0.xzw = saturate(r0.xzw * cb1[367].xxx + float3(0.5,0.5,0.5));
+      r1.w = dot(r0.xzw, float3(0.212599993,0.715200007,0.0722000003));
+      r0.xzw = -r1.www + r0.xzw;
+      r0.xzw = saturate(cb1[367].zzz * r0.xzw + r1.www);
+      r1.w = 1 / cb1[367].y;
+      r0.xzw = log2(r0.xzw);
+      r0.xzw = r1.www * r0.xzw;
+      r1.xyz = exp2(r0.xzw);
+    }
+    if (r0.y != 0) {
+      r0.x = saturate(0.00999999978 * cb1[364].y);
+      r0.y = cb1[364].z + -cb1[364].w;
+      r0.x = r0.x * r0.y + cb1[364].w;
+      r0.y = saturate(0.00999999978 * cb1[368].z);
+      r0.z = cb1[368].x + -cb1[368].y;
+      r0.y = r0.y * r0.z + cb1[368].y;
+      r0.x = r0.x * r0.y;
+      r0.x = 0.0125000002 * r0.x;
+      r1.xyz = r1.xyz * r0.xxx;
+    }
+  }
+  r0.xyz = min(float3(0,0,0), -r1.xyz);
+  o0.xyz = -r0.xyz;
+
+#define UID_USE_RT 1
+  float2 extent = cb0[135].xy;
+  float2 box2160 = float2(432.0, 44.0);
+#if UID_USE_RT
+  float4 uidParams = IniParams.Load(int2(213, 0));
+  if (all(uidParams.xy > 0.0)) extent = uidParams.xy;
+  if (all(uidParams.zw > 0.0)) box2160 = uidParams.zw;
+#endif
+  float2 box = ceil((extent.y * box2160) / 2160.0);
+  float2 d = extent - v4.xy;
+  bool hideUID = all(extent > 0.0) && all(d >= 0.0) && all(d < box);
+  if (hideUID) discard;
+  return;
+}
